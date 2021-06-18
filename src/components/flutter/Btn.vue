@@ -1,5 +1,5 @@
 <template>
-  <div :style="getStyle()" class="fbtn">
+  <div :style="getStyle()" class="fbtn waves-effect wave">
     <div class="content" :style="'padding:'+(15 * scale)+'px'">
       <span v-if="!properties.noIcon">
         <i class="material-icons" :style="'font-size:'+(properties.size * scale * 4.2)+'px'">{{ properties.icon }}</i>
