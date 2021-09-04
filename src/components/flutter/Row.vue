@@ -173,7 +173,7 @@ export default {
       if (this.properties.bgColor != 'null') {
         style += 'background:' + this.color2web(this.properties.bgColor) + ';';
       }
-      console.log('bgRow',this.properties.bgColor,style);
+      // console.log('bgRow',this.properties.bgColor,style);
       style += 'border-style: solid;';
       style += 'border-width:' + fnc.calcPadding(this.properties.border) + ';';
       if (this.properties.borderColor != 'null') {
