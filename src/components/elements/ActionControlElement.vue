@@ -56,44 +56,6 @@ export default {
     this.allActions = this.actions;
     // this.rowData = this.rwData;
     this.sortInit();
-    // var self = this;
-    // require('brace/ext/language_tools') //language extension prerequsite...
-    // // require('brace/mode/javascript')    //language
-    // // require('brace/snippets/javascript') //snippe
-    // require("@/assets/js/xscript");
-    // require("@/assets/js/xScriptSnipts");
-    // require('brace/theme/dracula');
-    // //
-    // editor2 = ace.edit('codeEditor2');
-    // editor2.getSession().setMode('ace/mode/xscript');
-    // editor2.setTheme('ace/theme/dracula');
-    // editor2.setOptions({
-    //   enableBasicAutocompletion: true,
-    //   enableLiveAutocompletion: true,
-    //   fontSize: 16,
-    //   highlightActiveLine: false,
-    //   enableSnippets: true,
-    //   showLineNumbers: true,
-    //   tabSize: 4,
-    //   showPrintMargin: false,
-    //   showGutter: true,
-    // });
-    // // editor.$blockScrolling = Infinity;
-    // if (this.allActions != undefined &&
-    //     this.allActions[this.current] != undefined &&
-    //     this.allActions[this.current].onPressed != undefined) {
-    //   editor2.setValue(this.allActions[this.current].onPressed, 1);
-    //   this.content = this.allActions[this.current].onPressed;
-    // }
-    // editor2.on('change', function () {
-    //   var content = editor2.getValue();
-    //   self.content = content;
-    //   if (self.allActions[self.current].onPressed !== undefined){
-    //     self.allActions[self.current].onPressed = content;
-    //   }
-    //   // self.$emit('input', content);
-    // });
-
   },
   beforeDestroy() {
     // editor2.destroy();
