@@ -6,10 +6,13 @@
     <div class="content" id="container">
       <div class="row">
         <div class="col s12">
-          <ul class="collection" id="actSort">
-            <li @click="change(k)" @dblclick="openCodeEditor(k)" :class="'collection-item '+(k == current?'active':'')"
-                v-for="(action,k) in allItems" :key="k">
-              <i class="material-icons">{{ action.icon }}</i>
+          <ul class="collection" id="itemsSort">
+            <li @click="change(k)" :class="'collection-item '+(k == current?'active':'')"
+                v-for="(item,k) in allItems" :key="k">
+              <i class="material-icons">{{ item.icon }}</i>
+              <h5>
+                {{item.label}}
+              </h5>
               <i class="secondary-content fa fa-times" title="Remove" @click="rem(k)"></i>
             </li>
           </ul>
@@ -70,7 +73,7 @@ export default {
   methods: {
     sortInit: function () {
       var that = this;
-      Sortable.create(document.querySelector('#actSort'), {
+      Sortable.create(document.querySelector('#itemsSort'), {
         animation: 100,
         onUpdate: function (e) {
           that.$parent.$parent.$parent.isInternalDrag = false;
@@ -88,16 +91,6 @@ export default {
           }, 100);
         },
       });
-    },
-    openCodeEditor: function (e) {
-
-      let title = window.appData.pages[this.$parent.$parent.currentPage].name
-          + '.action[' + e + '].onPressed';
-      let pointer = 'window.appData.pages[' + this.$parent.$parent.currentPage + '].children.visual[0].items['+e+'].onPressed';
-      this.$parent.$parent.addTab(title, 'code', {
-        codeTitle: title,
-      }, 'fa-code', e,pointer);
-      this.closeModal();
     },
     updateResource: function () {
 
@@ -153,6 +146,13 @@ export default {
 
 <style scoped>
 
+h5{
+  display: inline-block;
+  position: relative;
+  top: -4px;
+  padding-left: 5px;
+  font-size: 17px;
+}
 
 .terminal {
   width: 80%;
